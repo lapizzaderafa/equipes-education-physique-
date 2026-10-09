@@ -389,7 +389,7 @@
   <section id="setupView" class="view setup-view hidden">
     <div class="setup-wrap">
       <h1 class="setup-title">Configurer les équipes</h1>
-      <p class="setup-sub">Choisis de 1 à 5 équipes. Sélectionne la couleur de tes dossards et, si tu veux, modifie le nom. Par défaut, le nom suit automatiquement la couleur.</p>
+      <p class="setup-sub">Choisis de 1 à 8 équipes. Sélectionne la couleur de tes dossards et, si tu veux, modifie le nom. Par défaut, le nom suit automatiquement la couleur.</p>
 
       <div class="count-box">
         <div class="count-copy">
@@ -531,7 +531,7 @@
       var saved=JSON.parse(sessionStorage.getItem(STORAGE_KEY));
       if(saved && Array.isArray(saved.teams) && saved.teams.length){
         state.configured=true;
-        state.teams=saved.teams.slice(0,5).map(normalizeTeam);
+        state.teams=saved.teams.slice(0,8).map(normalizeTeam);
         state.matches=Array.isArray(saved.matches)?saved.matches:[];
         state.match=normalizeMatch(saved.match||{});
         ensureMatchSelections();
@@ -604,6 +604,22 @@
     }
     if(all.length<=1){
       return all.map(function(p){return {a:state.teams[p.a].id,b:state.teams[p.b].id};});
+    }
+
+    // Pour 6 à 8 équipes, rondes complètes sans recherche combinatoire coûteuse.
+    if(n>5){
+      var positions=[];
+      for(var k=0;k<n;k++) positions.push(k);
+      if(n%2) positions.push(-1);
+      var size=positions.length, fixtures=[];
+      for(var round=0;round<size-1;round++){
+        for(var slot=0;slot<size/2;slot++){
+          var a=positions[slot],b=positions[size-1-slot];
+          if(a>=0 && b>=0) fixtures.push({a:state.teams[a].id,b:state.teams[b].id});
+        }
+        positions.splice(1,0,positions.pop());
+      }
+      return fixtures;
     }
 
     // Cherche un ordre complet où aucune équipe ne reste 3 matchs de suite sur le banc.
@@ -937,7 +953,7 @@
   }
 
   function openSetup(){
-    draft.count=clamp(state.teams.length||5,1,5);
+    draft.count=clamp(state.teams.length||5,1,8);
     draft.teams=[];
     for(var i=0;i<draft.count;i++){
       var existing=state.teams[i];
@@ -968,7 +984,7 @@
   }
 
   function changeDraftCount(delta){
-    var next=clamp(draft.count+delta,1,5);
+    var next=clamp(draft.count+delta,1,8);
     if(next===draft.count) return;
     if(next>draft.count){
       for(var i=draft.count;i<next;i++){
