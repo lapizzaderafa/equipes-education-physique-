@@ -23,10 +23,10 @@ const ROSTERS={
     jaune:["Emy-Anne Côté","Arsène Mvondo Wong","Baptiste Autret","Estée Bouchard","Tyfany Russel","Anais Fortin","Zara Grimard","Matthew Lajeunesse","Chloé Mainguy","Tasnim Naouali","Jeanne Polisois","julien vallières","Dominic Dionne","Josianne Dolet","charles-olivier seaborn"]
   },
   S345:{
-    rouge:["Tom Arsenault","Simone Beaudin","Zackary Pleau","Dorianne Caron","Jérémy Billette","Charles Fisette","Sarah Duquette","Émile Foster","Miakym zaragoza","Léo Grenier"],
-    vert:["Éliane Bériault","Bastien Munger","mathilde cantin","Félix Martineau","Charles Germain","Lucas St-Pierre","Loane Bourque","floralie huard","Simon Bujold"],
-    bleu:["Justin Allen","Félix Bordeleau","Edmond Cloutier","Louis Genois","Rosalie Lachance","Grégoire Paradis","Hubert Larivière","Louis-Thomas Des Rochers","Mykaëla Fiset"],
-    jaune:["Léana Soucy","Paul Cloutier","Éliot Bélanger","Anne-Sophie Gouin","Malik Mercier","Félix Pouliot","Maxime Turcotte","Liam Brière","Maya Nourcy"]
+    rouge:["Simone Beaudin","Zackary Pleau","Jérémy Billette","Charles Fisette","Sarah Duquette","Émile Foster","Miakym zaragoza"],
+    vert:["Félix Martineau","Charles Germain","floralie huard","Simon Bujold"],
+    bleu:["Justin Allen","Félix Bordeleau","Edmond Cloutier","Louis Genois","Grégoire Paradis","Hubert Larivière","Louis-Thomas Des Rochers","Mykaëla Fiset"],
+    jaune:["Léana Soucy","Anne-Sophie Gouin","Malik Mercier","Félix Pouliot","Maxime Turcotte","Liam Brière","Maya Nourcy"]
   }
 };
 

@@ -73,25 +73,25 @@ const PRESENCE_ROSTERS = {
   },
   "S345": {
     "rouge": [
-      "Tom Arsenault",
+      null,
       "Simone Beaudin",
       "Zackary Pleau",
-      "Dorianne Caron",
+      null,
       "Jérémy Billette",
       "Charles Fisette",
       "Sarah Duquette",
       "Émile Foster",
       "Miakym zaragoza",
-      "Léo Grenier"
+      null
     ],
     "vert": [
-      "Éliane Bériault",
-      "Bastien Munger",
-      "mathilde cantin",
+      null,
+      null,
+      null,
       "Félix Martineau",
       "Charles Germain",
-      "Lucas St-Pierre",
-      "Loane Bourque",
+      null,
+      null,
       "floralie huard",
       "Simon Bujold"
     ],
@@ -100,7 +100,7 @@ const PRESENCE_ROSTERS = {
       "Félix Bordeleau",
       "Edmond Cloutier",
       "Louis Genois",
-      "Rosalie Lachance",
+      null,
       "Grégoire Paradis",
       "Hubert Larivière",
       "Louis-Thomas Des Rochers",
@@ -108,8 +108,8 @@ const PRESENCE_ROSTERS = {
     ],
     "jaune": [
       "Léana Soucy",
-      "Paul Cloutier",
-      "Éliot Bélanger",
+      null,
+      null,
       "Anne-Sophie Gouin",
       "Malik Mercier",
       "Félix Pouliot",
@@ -129,12 +129,13 @@ function presenceFragmentKey(base, team) {
   return `${base}_PRESENCE_${team.toUpperCase()}`;
 }
 
+// Keep empty slots so saved attendance IDs keep pointing to the same students.
 function rosterFor(level, team) {
   const canonical = canonicalLevel(level);
   return (PRESENCE_ROSTERS[canonical]?.[team] || []).map((name, index) => ({
     id: `${canonical || "X"}-${team}-${index + 1}`,
     name
-  }));
+  })).filter(student => student.name !== null);
 }
 
 function blankPresenceFragment(date, info, team) {
